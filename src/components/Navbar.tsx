@@ -4,16 +4,15 @@ import { useState } from "react";
 import Image from "next/image";
 
 export default function Navbar() {
-  const [isMuted, setIsMuted] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <header className="relative z-50 w-full px-6 py-6 md:px-12 lg:px-16">
-      <div className="mx-auto flex max-w-7xl items-center justify-between">
-        {/* Brand Logo */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+        {/* Brand Logo (Left) */}
         <a
           href="#"
-          className="group flex items-center gap-2.5 sm:gap-3 transition-transform duration-300 hover:scale-[1.03]"
+          className="group flex items-center gap-2.5 sm:gap-3 transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84f800] rounded-lg"
         >
           {/* Interactive Wheel / Turbine Round Icon that changes color on hover/select */}
           <div className="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center shrink-0">
@@ -21,6 +20,7 @@ export default function Navbar() {
               viewBox="0 0 32 32"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
               className="h-7 w-7 sm:h-8 sm:w-8 text-white transition-all duration-500 ease-out group-hover:text-[#84f800] group-hover:rotate-180 group-hover:drop-shadow-[0_0_14px_rgba(132,248,0,0.85)]"
             >
               {/* Outer wheel rim */}
@@ -70,74 +70,37 @@ export default function Navbar() {
           />
         </a>
 
-        {/* Center Sound Toggle Button */}
-        <button
-          onClick={() => setIsMuted(!isMuted)}
-          type="button"
-          className="hidden sm:inline-flex items-center gap-2.5 rounded-full border border-[#84f800] bg-black/70 px-5 py-2 text-xs font-medium text-white backdrop-blur-md transition-all hover:bg-[#84f800]/10 hover:shadow-[0_0_20px_rgba(132,248,0,0.35)] active:scale-95"
-          aria-label={isMuted ? "Ativar som" : "Desativar som"}
-        >
-          {/* Sound wave icon */}
-          <span className="flex items-center gap-0.5 text-[#84f800]">
-            <span
-              className={`inline-block w-0.5 rounded-full bg-[#84f800] transition-all duration-300 ${
-                !isMuted ? "h-3.5 animate-pulse" : "h-2"
-              }`}
-            />
-            <span
-              className={`inline-block w-0.5 rounded-full bg-[#84f800] transition-all duration-300 ${
-                !isMuted ? "h-4.5 animate-bounce" : "h-3.5"
-              }`}
-            />
-            <span
-              className={`inline-block w-0.5 rounded-full bg-[#84f800] transition-all duration-300 ${
-                !isMuted ? "h-5 animate-pulse" : "h-2.5"
-              }`}
-            />
-            <span
-              className={`inline-block w-0.5 rounded-full bg-[#84f800] transition-all duration-300 ${
-                !isMuted ? "h-3.5 animate-bounce" : "h-4"
-              }`}
-            />
-            <span
-              className={`inline-block w-0.5 rounded-full bg-[#84f800] transition-all duration-300 ${
-                !isMuted ? "h-2 animate-pulse" : "h-1.5"
-              }`}
-            />
-          </span>
-          <span className="text-[13px] tracking-wide">
-            {isMuted ? "Ativar som" : "Som ativado"}
-          </span>
-        </button>
-
-        {/* Right Navigation Links & Hamburger */}
-        <div className="flex items-center gap-8">
-          <nav className="hidden items-center gap-7 text-xs font-normal text-zinc-300 md:flex md:text-sm">
+        {/* Right Navigation Links & Mobile Menu Button */}
+        <div className="flex items-center gap-6 md:gap-8">
+          <nav
+            aria-label="Navegação principal"
+            className="hidden items-center gap-8 text-xs font-medium tracking-wide text-zinc-300 md:flex md:text-sm"
+          >
             <a
               href="#faq"
-              className="transition-colors hover:text-[#84f800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84f800] rounded-sm px-1 py-0.5"
+              className="transition-colors hover:text-[#84f800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84f800] rounded-sm px-1.5 py-1"
             >
               FAQ
             </a>
             <a
               href="#contato"
-              className="transition-colors hover:text-[#84f800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84f800] rounded-sm px-1 py-0.5"
+              className="transition-colors hover:text-[#84f800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84f800] rounded-sm px-1.5 py-1"
             >
               Contato
             </a>
             <a
               href="#sobre"
-              className="transition-colors hover:text-[#84f800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84f800] rounded-sm px-1 py-0.5"
+              className="transition-colors hover:text-[#84f800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84f800] rounded-sm px-1.5 py-1"
             >
               Sobre
             </a>
           </nav>
 
-          {/* Hamburger Menu Toggle Button */}
+          {/* Hamburger Menu Toggle Button (Mobile) */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-white transition-colors hover:text-[#84f800] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#84f800]"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-800/80 bg-black/60 text-white transition-colors hover:border-[#84f800]/60 hover:text-[#84f800] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#84f800] md:hidden"
             aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={mobileMenuOpen}
           >
@@ -176,25 +139,11 @@ export default function Navbar() {
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="absolute left-0 top-full w-full border-b border-zinc-800/80 bg-black/95 px-6 py-6 backdrop-blur-xl md:hidden">
+        <nav
+          aria-label="Menu mobile"
+          className="absolute left-0 top-full w-full border-b border-zinc-800/80 bg-black/95 px-6 py-6 backdrop-blur-xl md:hidden"
+        >
           <div className="flex flex-col gap-4 text-center">
-            {/* Mobile Sound Toggle */}
-            <div className="flex justify-center pb-2">
-              <button
-                onClick={() => setIsMuted(!isMuted)}
-                type="button"
-                className="inline-flex items-center gap-2 rounded-full border border-[#84f800] bg-black/80 px-5 py-2 text-xs font-medium text-white"
-              >
-                <span className="flex items-center gap-0.5 text-[#84f800]">
-                  <span className="inline-block h-2 w-0.5 rounded-full bg-[#84f800]" />
-                  <span className="inline-block h-3.5 w-0.5 rounded-full bg-[#84f800]" />
-                  <span className="inline-block h-2.5 w-0.5 rounded-full bg-[#84f800]" />
-                  <span className="inline-block h-4 w-0.5 rounded-full bg-[#84f800]" />
-                </span>
-                <span>{isMuted ? "Ativar som" : "Som ativado"}</span>
-              </button>
-            </div>
-
             <a
               href="#faq"
               onClick={() => setMobileMenuOpen(false)}
@@ -217,7 +166,7 @@ export default function Navbar() {
               Sobre
             </a>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

@@ -22,7 +22,7 @@ body {
   background: #000000;
   color: #ffffff;
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Custom glow utilities */
@@ -103,7 +103,7 @@ body {
 @keyframes word-fade-up {
   0% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(20px);
   }
   100% {
     opacity: 1;
@@ -125,7 +125,7 @@ body {
 @keyframes subtitle-fade {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   100% {
     opacity: 1;
@@ -133,9 +133,45 @@ body {
   }
 }
 
+@keyframes hotspot-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.9);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes orb-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
 .animate-word-fade-up {
-  animation: word-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: word-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   opacity: 0;
+  will-change: transform, opacity;
 }
 
 .animate-neon-pulse-slow {
@@ -145,15 +181,50 @@ body {
 .animate-subtitle-fade {
   animation: subtitle-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   opacity: 0;
-  animation-delay: 0.65s;
+  animation-delay: 0.52s;
+  will-change: transform, opacity;
+}
+
+.animate-hotspot-pulse {
+  animation: hotspot-pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-orb-spin {
+  animation: orb-spin 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-orb-spin-reverse {
+  animation: orb-spin 42s linear infinite reverse;
+  will-change: transform;
+}
+
+.animate-orb-pulse {
+  animation: orb-pulse 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 /* Accessible prefers-reduced-motion: disable animations */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-word-fade-up,
   .animate-subtitle-fade {
     animation: none !important;
     opacity: 1 !important;
+    transform: none !important;
+  }
+  .animate-hotspot-pulse {
+    animation: none !important;
+    opacity: 0.45 !important;
+    transform: scale(1.35) !important;
+  }
+  .animate-orb-spin,
+  .animate-orb-spin-reverse,
+  .animate-orb-pulse {
+    animation: none !important;
     transform: none !important;
   }
   .animate-neon-pulse-slow {

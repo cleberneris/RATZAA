@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ratza | Scooters Elétricas • Liberdade e Estilo Urbano",
+  title: "Ratza | Scooter Elétrica • Pré-lançamento 2027",
   description:
-    "LIGUE, ACELERE E VÁ COM LIBERDADE ELÉTRICA. Scooters elétricas criadas para a praticidade, a liberdade e o estilo do seu dia a dia.",
+    "Ligue. Acelere. Seja livre. Scooter elétrica 1000 W com autonomia de 40 a 60 km para ir do trabalho à praia.",
 };
 
 export default function RootLayout({
